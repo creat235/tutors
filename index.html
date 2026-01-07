@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tuition | আধুনিক টিউশন প্ল্যাটফর্ম</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #22d3ee;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #1e1b4b);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Global Elements --- */
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+        
+        .glow-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.8);
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+        }
+
+        nav .container {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a {
+            color: white; text-decoration: none; font-weight: 500;
+            position: relative; transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background: var(--accent); transition: 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; position: relative;
+        }
+
+        .hero-content { z-index: 2; animation: fadeInUp 1s ease-out; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; }
+
+        .floating-shape {
+            position: absolute; width: 200px; height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            filter: blur(80px); border-radius: 50%; z-index: 1;
+            animation: float 10s infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, 100px); }
+        }
+
+        /* --- Course Cards --- */
+        .section-title { text-align: center; margin: 80px 0 40px; font-size: 2.5rem; }
+        
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px; margin-bottom: 50px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .glass-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .price-tag {
+            font-size: 1.5rem; color: var(--accent); font-weight: 700;
+            margin: 15px 0; display: block;
+        }
+
+        /* --- Popup Modal --- */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); display: none;
+            justify-content: center; align-items: center; z-index: 2000;
+        }
+
+        .modal-content {
+            background: #1e1b4b; padding: 40px; border-radius: 20px;
+            text-align: center; max-width: 400px; border: 1px solid var(--accent);
+        }
+
+        .social-btn-group { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .social-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px; border-radius: 10px; color: white; text-decoration: none;
+            font-weight: 600; transition: 0.3s;
+        }
+        .fb { background: #1877f2; }
+        .mail { background: #ea4335; }
+        .gform { background: #0f9d58; }
+
+        /* --- Routine Table --- */
+        .routine-container { overflow-x: auto; margin-top: 30px; }
+        table {
+            width: 100%; border-collapse: collapse; background: var(--glass);
+            border-radius: 15px; overflow: hidden;
+        }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+        th { background: rgba(255,255,255,0.1); color: var(--accent); }
+        tr:hover { background: rgba(99, 102, 241, 0.2); }
+        .wanted { color: #f87171; font-weight: bold; font-style: italic; }
+
+        /* --- Results --- */
+        .stats {
+            display: flex; justify-content: space-around; padding: 50px 0;
+            text-align: center;
+        }
+        .stat-box h2 { font-size: 3rem; color: var(--accent); }
+
+        /* --- Footer --- */
+        footer {
+            background: rgba(0,0,0,0.5); padding: 50px 0;
+            text-align: center; border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+        }
+        .social-icons a { color: white; font-size: 1.5rem; margin: 0 10px; transition: 0.3s; }
+        .social-icons a:hover { color: var(--accent); transform: translateY(-5px); }
+
+        /* --- Form --- */
+        .reg-form { max-width: 600px; margin: auto; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        input, select {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.05); color: white; outline: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-shape" style="top: 20%; left: 10%;"></div>
+    <div class="floating-shape" style="bottom: 10%; right: 10%; background: var(--accent);"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">Smart Tuition</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#registration">Registration</a></li>
+                <li><a href="#routine">Routine</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content container">
+            <h1>শিক্ষক হোন এবং ঘরে বসেই টিউশন দিন</h1>
+            <p>অভিজ্ঞ শিক্ষক • সাশ্রয়ী ফি • নিশ্চিত সাফল্য। আজই যোগ দিন স্মার্ট লার্নিং কমিউনিটিতে।</p>
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <a href="#registration" class="glow-btn">Teacher Registration</a>
+                <a href="#courses" class="glow-btn" style="background: transparent; border: 1px solid var(--accent);">View Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="courses">
+        <h2 class="section-title">আমাদের ক্লাসসমূহ</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <h3>Class 5 - 6</h3>
+                <span class="price-tag">৪০০০ টাকা/মাস (সপ্তাহে ৩ দিন)</span>
+                <button class="glow-btn" onclick="openEnroll()">Enroll Now</button>
+            </div>
+            <div class="glass-card">
+                <h3>Class 7 - 8</h3>
+                <span class="price-tag">৫০০০ টাকা/মাস (সপ্তাহে ৩ দিন)</span>
+                <button class="glow-btn" onclick="openEnroll()">Enroll Now</button>
+            </div>
+            <div class="glass-card">
+                <h3>Class 9 - 10</h3>
+                <span class="price-tag">৬০০০ টাকা/মাস (সপ্তাহে ৩ দিন)</span>
+                <button class="glow-btn" onclick="openEnroll()">Enroll Now</button>
+            </div>
+            <div class="glass-card">
+                <h3>HSC (All Groups)</h3>
+                <span class="price-tag">৯০০০ টাকা/মাস (সপ্তাহে ৩ দিন)</span>
+                <button class="glow-btn" onclick="openEnroll()">Enroll Now</button>
+            </div>
+            <div class="glass-card">
+                <h3>University Admission</h3>
+                <span class="price-tag">৮০০০ টাকা/কোর্স</span>
+                <button class="glow-btn" onclick="openEnroll()">Enroll Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="registration">
+        <h2 class="section-title">শিক্ষক নিবন্ধন ফর্ম</h2>
+        <div class="glass-card reg-form">
+            <form id="teacherForm">
+                <div class="form-group">
+                    <label>আপনার নাম</label>
+                    <input type="text" placeholder="পুরো নাম লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label>মোবাইল নম্বর</label>
+                    <input type="tel" placeholder="০১৭XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>পছন্দের ক্লাস</label>
+                    <select>
+                        <option>Class 5-8</option>
+                        <option>Class 9-10</option>
+                        <option>HSC</option>
+                        <option>Admission</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>বিষয়</label>
+                    <input type="text" placeholder="যেমন: গণিত, ইংরেজি">
+                </div>
+                <button type="submit" class="glow-btn" style="width: 100%;">নিবন্ধন সম্পন্ন করুন</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="container" id="routine">
+        <h2 class="section-title">সাপ্তাহিক ক্লাস রুটিন</h2>
+        <div class="routine-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>দিন</th>
+                        <th>সময়</th>
+                        <th>বিষয়</th>
+                        <th>শিক্ষক</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>শনিবার</td>
+                        <td>০৪:০০ PM</td>
+                        <td>সাধারণ গণিত (৯-১০)</td>
+                        <td class="wanted">Teacher Wanted</td>
+                    </tr>
+                    <tr>
+                        <td>রবিবার</td>
+                        <td>০৬:০০ PM</td>
+                        <td>ইংরেজি ২য় পত্র (HSC)</td>
+                        <td class="wanted">Teacher Wanted</td>
+                    </tr>
+                    <tr>
+                        <td>সোমবার</td>
+                        <td>০৪:০০ PM</td>
+                        <td>পদার্থবিজ্ঞান (৯-১০)</td>
+                        <td class="wanted">Teacher Wanted</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="container stats">
+        <div class="stat-box">
+            <h2 class="count" data-target="500">0</h2>
+            <p>সফল শিক্ষার্থী</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="count" data-target="50">0</h2>
+            <p>অভিজ্ঞ শিক্ষক</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="count" data-target="98">0</h2>
+            <p>সফলতার হার (%)</p>
+        </div>
+    </section>
+
+    <section class="container" id="contact" style="text-align: center; margin-bottom: 50px;">
+        <h2 class="section-title">যোগাযোগ করুন</h2>
+        <p>যেকোনো প্রয়োজনে আমাদের সরাসরি কল বা হোয়াটসঅ্যাপ করুন</p><br>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+            <a href="https://wa.me/YOUR_NUMBER" class="glow-btn" style="background: #25d366;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="mailto:digitalpackbd.99@gmail.com" class="glow-btn" style="background: #ea4335;"><i class="far fa-envelope"></i> Email Us</a>
+        </div>
+    </section>
+
+    <div class="modal" id="enrollModal">
+        <div class="modal-content">
+            <h3>কনফার্ম করতে নিচের লিংকে ক্লিক করুন</h3>
+            <p style="margin: 10px 0; font-size: 0.9rem; opacity: 0.8;">To confirm this, please click here or register</p>
+            <div class="social-btn-group">
+                <a href="https://www.facebook.com/profile.php?id=61585660436507" target="_blank" class="social-btn fb"><i class="fab fa-facebook-f"></i> Facebook</a>
+                <a href="mailto:digitalpackbd.99@gmail.com" class="social-btn mail"><i class="far fa-envelope"></i> Email</a>
+                <a href="https://forms.gle/WfD8E5CpbBo1UywM7" target="_blank" class="social-btn gform"><i class="fab fa-google"></i> Google Form</a>
+            </div>
+            <button onclick="closeEnroll()" style="margin-top:20px; background:none; border:none; color:white; cursor:pointer; text-decoration:underline;">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p style="margin-top: 20px;">&copy; ২০২৬ Smart Tuition - সর্বস্বত্ব সংরক্ষিত।</p>
+            <p style="font-size: 0.8rem; opacity: 0.6;">Developed by DigitalPackBD</p>
+        </div>
+    </footer>
+
+    <script>
+        // Modal Logic
+        function openEnroll() {
+            document.getElementById('enrollModal').style.display = 'flex';
+        }
+        function closeEnroll() {
+            document.getElementById('enrollModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('enrollModal')) {
+                closeEnroll();
+            }
+        }
+
+        // Counter Animation
+        const counters = document.querySelectorAll('.count');
+        const speed = 200;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        // Registration Form Success Message
+        document.getElementById('teacherForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert('আপনার নিবন্ধন সফল হয়েছে! আমরা শীঘ্রই আপনার সাথে যোগাযোগ করবো।');
+            this.reset();
+        }
+
+        // Trigger counter on scroll
+        let started = false;
+        window.onscroll = function() {
+            if (window.scrollY > 1500 && !started) {
+                startCounters();
+                started = true;
+            }
+        };
+    </script>
+</body>
+</html>
